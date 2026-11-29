@@ -70,22 +70,46 @@
                     <label for="clientPhone">Votre numéro Mobile Money (celui qui a payé) </label>
                     <input type="tel" id="clientPhone" placeholder="Ex: 06 XXX XX XX" required>
                 </div>
-                <div id="dynamicCategoryFields" class="dynamic-fields">
-    <!-- 2 champs générés automatiquement selon la catégorie du produit -->
-</div>
-
-                
-
+                <div id="dynamicCategoryFields" class="dynamic-fields"></div>
+                <!-- 2 champs générés automatiquement selon la catégorie du produit -->
                 <button type="submit" class="btn-whatsapp">
                     ✅ Valider & Envoyer sur WhatsApp
                 </button>
             </form>
         </div>
     </div>
-
-    <!-- Chargement des scripts dans l'ordre de dépendance -->
+    <div class="footer-content">
+        <p class="footer-brand"><strong>AJA's Store</strong> — Comment ça marche ?</p>
+        <div class="footer-links">
+            <a id="footerTiktok" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a id="footerChannel" href="#" target="_blank" rel="noopener noreferrer">Chaîne WhatsApp</a>
+            <a id="footerCollab" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Collaborations</a>
+        </div>
+    </div>
+        <!-- Chargement des scripts dans l'ordre de dépendance -->
     <script src="js/config.js"></script>
     <script src="js/catalog.js"></script>
     <script src="js/checkout.js"></script>
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof CONFIG === "undefined" || !CONFIG.reseaux) return;
+
+        const mapLinks = [
+            { id: "footerTiktok", url: CONFIG.reseaux.tiktok },
+            { id: "footerChannel", url: CONFIG.reseaux.chaineWhatsapp },
+            { id: "footerCollab", url: CONFIG.reseaux.whatsappCollab }
+        ];
+
+        mapLinks.forEach(({ id, url }) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (url && url.trim() !== "") {
+                el.href = url.trim();
+            } else {
+                el.style.display = "none";
+            }
+        });
+    });
+</script>
 </body>
 </html>
