@@ -1,6 +1,7 @@
 const CONFIG = {
     nomBoutique: "AJA's Store",
     devise: "FCFA",
+    // Adresse de VOTRE serveur Vercel (à remplacer par celle que Vercel vous donne) + /api/order
     apiUrl: "https://aja-store-api.vercel.app/api/order",
     numeroAffichage: "069453774",
     vendeurWhatsapp: "242069453774",
@@ -8,7 +9,6 @@ const CONFIG = {
         tiktok: "https://www.tiktok.com/@ton_compte_tiktok",
         chaineWhatsapp: "https://whatsapp.com/channel/ton_lien_de_chaine",
         whatsappCollab: "https://wa.me/242069453774?text=" + encodeURIComponent("Bonjour AJA's Store, je vous contacte pour une collaboration.")
-       
     }
 };
 const CATEGORIES = [
