@@ -159,6 +159,15 @@ const PRODUITS = [
         image: "image/uc-icone.png"
     },
     {
+        id: 24,
+        categorie: "Streaming TV",
+        sousCategorie: "Netflix",
+        nom: "Mobile",
+        description: "1 écran à la fois ( Smartphone et tablette ) en HD (720P)Recharge rapide en 5 minutes",
+        prix: 2500,
+        image: "image/netflix.jpeg"
+    },
+    {
         id: 4,
         categorie: "Gaming",
         sousCategorie: "PUBG Mobile",
@@ -276,15 +285,7 @@ const PRODUITS = [
         prix: 3500,
         image: "image/app-music.jpeg"
     },
-    {
-        id: 3,
-        categorie: "Streaming TV",
-        sousCategorie: "Netflix",
-        nom: "Mobile",
-        description: "1 écran à la fois ( Smartphone et tablette ) en HD (720P)Recharge rapide en 5 minutes",
-        prix: 2500,
-        image: "image/netflix.jpeg"
-    },
+    
     {
         id: 18,
         categorie: "Streaming TV",
