@@ -7,6 +7,7 @@ const CONFIG = {
         tiktok: "https://www.tiktok.com/@ton_compte_tiktok",
         chaineWhatsapp: "https://whatsapp.com/channel/ton_lien_de_chaine",
         whatsappCollab: "https://wa.me/242069453774?text=" + encodeURIComponent("Bonjour AJA's Store, je vous contacte pour une collaboration.")
+        apiUrl: "https://aja-store-api.vercel.app/api/order",
     }
 };
 const CATEGORIES = [
