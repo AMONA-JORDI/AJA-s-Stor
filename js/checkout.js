@@ -1,3 +1,6 @@
+// Envoie la commande à votre serveur, qui vous prévient sur WhatsApp automatiquement.
+// Remplace l'ancien système qui ouvrait wa.me chez le client.
+
 function getDynamicDeliveryDetails() {
     const inputs = document.querySelectorAll("#dynamicCategoryFields input, #dynamicCategoryFields select, #dynamicCategoryFields textarea");
     if (!inputs.length) return [];
@@ -13,58 +16,72 @@ function getDynamicDeliveryDetails() {
     return details;
 }
 
-function buildWhatsAppMessage(product, customerData) {
-    const devise = (typeof CONFIG !== "undefined" && CONFIG.devise) ? CONFIG.devise : "FCFA";
-    const boutique = (typeof CONFIG !== "undefined" && CONFIG.nomBoutique) ? CONFIG.nomBoutique : "AJA's Store";
-    const prixFormate = `${Number(product.prix || 0).toLocaleString("fr-FR")} ${devise}`;
-    const categorieLabel = product.sousCategorie
-        ? `${product.categorie} (${product.sousCategorie})`
-        : product.categorie;
-
-    const lines = [
-        `Bonjour *${boutique}*, je viens d'effectuer un paiement Mobile Money pour une commande :`,
-        ``,
-        `*Produit :* ${product.nom}`,
-        `*Catégorie :* ${categorieLabel}`,
-        `*Montant payé :* ${prixFormate}`,
-        ``,
-        `*Informations client :*`,
-        `- Nom : ${customerData.name}`,
-        `- Téléphone : ${customerData.phone}`,
-        ...customerData.dynamicDetails,
-        `- ID / Réf. Transaction : ${customerData.txId}`
-    ];
-
-    return lines.join("\n");
+function setSubmitState(loading) {
+    const btn = document.querySelector("#checkoutForm button[type='submit']");
+    if (!btn) return;
+    if (loading) {
+        btn.dataset.label = btn.textContent;
+        btn.textContent = "⏳ Envoi en cours...";
+        btn.disabled = true;
+    } else {
+        btn.textContent = btn.dataset.label || btn.textContent;
+        btn.disabled = false;
+    }
 }
 
-function handleCheckoutSubmit(event) {
+async function handleCheckoutSubmit(event) {
     event.preventDefault();
     if (typeof selectedProduct === "undefined" || !selectedProduct) return;
+
+    const apiUrl = (typeof CONFIG !== "undefined" && CONFIG.apiUrl) ? CONFIG.apiUrl : "";
+    if (!apiUrl) {
+        alert("Le service de commande n'est pas configuré. Contactez la boutique.");
+        return;
+    }
 
     const nameEl = document.getElementById("clientName");
     const phoneEl = document.getElementById("clientPhone");
     const txIdEl = document.getElementById("txId");
 
-    const customerData = {
-        name: nameEl ? nameEl.value.trim() : "",
-        phone: phoneEl ? phoneEl.value.trim() : "",
-        dynamicDetails: getDynamicDeliveryDetails(),
-        txId: txIdEl ? txIdEl.value.trim() : ""
+    const payload = {
+        product: {
+            nom: selectedProduct.nom,
+            categorie: selectedProduct.categorie,
+            sousCategorie: selectedProduct.sousCategorie || "",
+            prix: selectedProduct.prix
+        },
+        customer: {
+            name: nameEl ? nameEl.value.trim() : "",
+            phone: phoneEl ? phoneEl.value.trim() : "",
+            details: getDynamicDeliveryDetails(),
+            txId: txIdEl ? txIdEl.value.trim() : ""
+        },
+        website: "" // champ anti-robot, doit rester vide
     };
 
-    const message = buildWhatsAppMessage(selectedProduct, customerData);
-    const numeroWhatsApp = (typeof CONFIG !== "undefined" && CONFIG.vendeurWhatsapp)
-        ? CONFIG.vendeurWhatsapp.replace(/\D/g, "")
-        : "242069453774";
+    setSubmitState(true);
+    try {
+        const resp = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const result = await resp.json().catch(() => ({}));
 
-    const whatsappUrl = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(message)}`;
+        if (!resp.ok || !result.ok) {
+            throw new Error(result.error || "Erreur serveur");
+        }
 
-    window.open(whatsappUrl, "_blank");
-
-    const form = document.getElementById("checkoutForm");
-    if (form) form.reset();
-    if (typeof closeOrderModal === "function") closeOrderModal();
+        alert("✅ Commande envoyée ! Nous vous contactons très vite.");
+        const form = document.getElementById("checkoutForm");
+        if (form) form.reset();
+        if (typeof closeOrderModal === "function") closeOrderModal();
+    } catch (err) {
+        console.error(err);
+        alert("❌ L'envoi a échoué. Vérifiez votre connexion et réessayez.");
+    } finally {
+        setSubmitState(false);
+    }
 }
 
 function copyMerchantNumber() {
