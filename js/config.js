@@ -129,6 +129,18 @@ const SOUS_CATEGORIES_CONFIG = {
     "Apple Music": {
         description: "Abonnements Apple music",
         image: "image/app-music.jpeg"
+    },
+    "Free Fire": {
+        description: "Achète tes diamonds free fire en moins de 5 minutes ",
+        image: "image/free-fire.png"
+    },
+     "Play station network": {
+        description: "Achète tes Cartes cadeaux play station network en moins de 5 minutes ",
+        image: "image/Play-station.webp"
+    },
+     "Roblox": {
+        description: "Achète tes Cartes cadeaux roblox en moins de 5 minutes ",
+        image: "image/Roblox.png"
     }
 };
 
@@ -164,7 +176,7 @@ const PRODUITS = [
         id: 24,
         categorie: "Streaming TV",
         sousCategorie: "Netflix",
-        nom: "Mobile",
+        nom: "Mobile(Vous n'avez pas de comptes)",
         description: "1 écran à la fois ( Smartphone et tablette ) en HD (720P)Recharge rapide en 5 minutes",
         prix: 2500,
         image: "image/netflix.jpeg"
@@ -292,7 +304,7 @@ const PRODUITS = [
         id: 18,
         categorie: "Streaming TV",
         sousCategorie: "Netflix",
-        nom: "Essentiel",
+        nom: "Essentiel(Vous n'avez pas de comptes)",
         description: "1 écran à la fois ( TV, Ordinateur, smartphone et tablette ) en HD (720P) Recharge rapide en 5 minutes",
         prix: 3500,
         image: "image/netflix.jpeg"
@@ -301,7 +313,7 @@ const PRODUITS = [
         id: 19,
         categorie: "Streaming TV",
         sousCategorie: "Netflix",
-        nom: "Standard",
+        nom: "Standard(Vous n'avez pas de comptes)",
         description: "2 écran à la fois ( TV, Ordinateur, smartphone et tablette ) en full HD (1080P) Recharge rapide en 5 minutes",
         prix: 5500,
         image: "image/netflix.jpeg"
@@ -310,7 +322,7 @@ const PRODUITS = [
         id: 20,
         categorie: "Streaming TV",
         sousCategorie: "Netflix",
-        nom: "Premium",
+        nom: "Premium(Vous n'avez pas de comptes)",
         description: "4 écran à la fois ( TV, Ordinateur, smartphone et tablette ) en ultra HD (4K) Recharge rapide en 5 minutes",
         prix: 7000,
         image: "image/netflix.jpeg"
@@ -333,4 +345,104 @@ const PRODUITS = [
         prix: 3500,
         image: "image/app-music.jpeg"
     },
+    {
+        id: 24,
+        categorie: "Gaming",
+        sousCategorie: "Free Fire",
+        nom: "530 Diamonds",
+        description: "Achète tes diamonds free fire en moins de 5 minutes",
+        prix: 4000,
+        image: "image/Diams-FF.png"
+    },
+     {
+        id: 25,
+        categorie: "Gaming",
+        sousCategorie: "Free Fire",
+        nom: "1080 Diamonds",
+        description: "Achète tes diamonds free fire en moins de 5 minutes",
+        prix: 7000,
+        image: "image/Diams-FF.png"
+    },
+     {
+        id: 26,
+        categorie: "Gaming",
+        sousCategorie: "Free Fire",
+        nom: "2200 Diamonds",
+        description: "Achète tes diamonds free fire en moins de 5 minutes",
+        prix: 13000,
+        image: "image/Diams-FF.png"
+    },
+     {
+        id: 27,
+        categorie: "Gaming",
+        sousCategorie: "Free Fire",
+        nom: "5600 Diamonds",
+        description: "Achète tes diamonds free fire en moins de 5 minutes",
+        prix: 35000,
+        image: "image/Diams-FF.png"
+    },
+     {
+        id: 28,
+        categorie: "Gaming",
+        sousCategorie: "Play station network",
+        nom: "10 USD",
+        description: "Achète tes Cartes cadeaux play station network en moins de 5 minutes",
+        prix: 7500,
+        image: "image/cc-playstation.jpg"
+    },
+    {
+        id: 29,
+        categorie: "Gaming",
+        sousCategorie: "Play station network",
+        nom: "25 USD",
+        description: "Achète tes Cartes cadeaux play station network en moins de 5 minutes",
+        prix: 18000,
+        image: "image/cc-playstation.jpg"
+    },
+     {
+        id: 30,
+        categorie: "Gaming",
+        sousCategorie: "Play station network",
+        nom: "50 USD",
+        description: "Achète tes Cartes cadeaux play station network en moins de 5 minutes",
+        prix: 35000,
+        image: "image/cc-playstation.jpg"
+    },
+     {
+        id: 31,
+        categorie: "Gaming",
+        sousCategorie: "Roblox",
+        nom: "10 USD",
+        description: "Achète tes Cartes cadeaux Roblox en moins de 5 minutes",
+        prix: 8000,
+        image: "image/ccRoblox.jpg"
+    },
+    {
+        id: 32,
+        categorie: "Gaming",
+        sousCategorie: "Roblox",
+        nom: "15 USD",
+        description: "Achète tes Cartes cadeaux Roblox en moins de 5 minutes",
+        prix: 12500,
+        image: "image/ccRoblox.jpg"
+    },
+    {
+        id: 33,
+        categorie: "Gaming",
+        sousCategorie: "Roblox",
+        nom: "25 USD",
+        description: "Achète tes Cartes cadeaux Roblox en moins de 5 minutes",
+        prix: 19000,
+        image: "image/ccRoblox.jpg"
+    },
+    {
+        id: 34,
+        categorie: "Gaming",
+        sousCategorie: "Roblox",
+        nom: "30 USD",
+        description: "Achète tes Cartes cadeaux Roblox en moins de 5 minutes",
+        prix: 25000,
+        image: "image/ccRoblox.jpg"
+    },
+
 ];
