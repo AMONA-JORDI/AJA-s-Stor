@@ -233,23 +233,22 @@ function openOrderModal(productId) {
     selectedProduct = PRODUITS.find(p => Number(p.id) === Number(productId));
     if (!selectedProduct) return;
 
-    const merchantEl = document.getElementById("merchantDisplayNumber");
     const productNameEl = document.getElementById("modalProductName");
     const productPriceEl = document.getElementById("modalProductPrice");
     const modalEl = document.getElementById("orderModal");
 
-    if (merchantEl && typeof CONFIG !== "undefined") {
-        merchantEl.textContent = CONFIG.numeroAffichage || "";
-    }
     if (productNameEl) productNameEl.textContent = selectedProduct.nom;
     if (productPriceEl) productPriceEl.textContent = formatPrice(selectedProduct.prix);
 
     renderCategoryFields(selectedProduct.categorie);
 
+    if (window.SaspayUI) window.SaspayUI.onModalOpen(selectedProduct);
+
     if (modalEl) modalEl.classList.add("active");
 }
 
 function closeOrderModal() {
+    if (window.SaspayUI) window.SaspayUI.onModalClose();
     const modalEl = document.getElementById("orderModal");
     if (modalEl) modalEl.classList.remove("active");
 }

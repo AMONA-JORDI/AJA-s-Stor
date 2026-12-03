@@ -1,9 +1,12 @@
 const CONFIG = {
     nomBoutique: "AJA's Store",
     devise: "FCFA",
-    // Adresse de VOTRE serveur Vercel (à remplacer par celle que Vercel vous donne) + /api/order
-    apiUrl: "https://aja-store-api.vercel.app/api/order",
-    numeroAffichage: "069453774",
+    // Paiement en ligne SasPay (le serveur Vercel garde la clé API, jamais le navigateur)
+    saspay: {
+        actif: true,                 // false = le paiement est désactivé (message « indisponible »)
+        payUrl: "https://aja-store-api.vercel.app/api/saspay-pay",
+        statusUrl: "https://aja-store-api.vercel.app/api/saspay-status"
+    },
     vendeurWhatsapp: "242069453774",
     reseaux: {
         tiktok: "https://www.tiktok.com/@ton_compte_tiktok",
@@ -41,13 +44,6 @@ const CHAMPS_PAR_CATEGORIE = {
             placeholder: "Ex. : AJA_Gamer#1234",
             type: "text",
             required: true
-        },
-        {
-            id: "extraField2",
-            label: "Nombre de Produits",
-            placeholder: "Ex. : 3",
-            type: "text",
-            required: true
         }
     ],
     "Streaming TV": [
@@ -56,13 +52,6 @@ const CHAMPS_PAR_CATEGORIE = {
             label: "Adresse e-mail ou identifiant de réception",
             placeholder: "Ex. : client@exemple.com",
             type: "email",
-            required: true
-        },
-        {
-            id: "extraField2",
-            label: "Nombre de produits",
-            placeholder: "Ex. : 1 abonnement",
-            type: "text",
             required: true
         }
     ],
@@ -73,13 +62,6 @@ const CHAMPS_PAR_CATEGORIE = {
             placeholder: "Ex. : musique@exemple.com",
             type: "email",
             required: true
-        },
-        {
-            id: "extraField2",
-            label: "Nombres de produits",
-            placeholder: "Ex. : 1 abonnement",
-            type: "text",
-            required: true
         }
     ],
     "default": [
@@ -89,13 +71,6 @@ const CHAMPS_PAR_CATEGORIE = {
             placeholder: "Ex. : nom@exemple.com ou identifiant",
             type: "text",
             required: true
-        },
-        {
-            id: "extraField2",
-            label: "Nombre de Produits",
-            placeholder: "Ex. : 2 produits",
-            type: "text",
-            required: false
         }
     ]
 };
@@ -346,7 +321,7 @@ const PRODUITS = [
         image: "image/app-music.jpeg"
     },
     {
-        id: 24,
+        id: 23,
         categorie: "Gaming",
         sousCategorie: "Free Fire",
         nom: "530 Diamonds",

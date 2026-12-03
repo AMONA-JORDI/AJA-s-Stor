@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0b1220">
-    <meta name="description" content="AJA's Store : commandez facilement et payez par Mobile Money, validation rapide sur WhatsApp.">
+    <meta name="description" content="AJA's Store : commandez facilement et payez en ligne par Mobile Money, traitement automatique.">
     <title>AJA's Store</title>
     <link rel="icon" type="image/jpeg" href="image/aja.JPG">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,12 +35,12 @@
             <div class="hero-content">
                 <span class="hero-tag">Boutique en ligne</span>
                 <h2>Commandez en quelques clics, payez avec MoMo.</h2>
-                <p>Choisissez votre produit, effectuez le paiement Mobile Money puis validez votre commande directement sur WhatsApp.</p>
+                <p>Choisissez votre produit et payez en ligne par Mobile Money : vous confirmez sur votre téléphone et votre commande est traitée automatiquement.</p>
             </div>
             <ul class="hero-steps">
                 <li><span class="step-num">1</span><span>Choisir un produit</span></li>
                 <li><span class="step-num">2</span><span>Payer par MoMo</span></li>
-                <li><span class="step-num">3</span><span>Valider sur WhatsApp</span></li>
+                <li><span class="step-num">3</span><span>Confirmer sur son téléphone</span></li>
             </ul>
         </section>
 
@@ -80,15 +80,15 @@
                 <div id="modalProductPrice" class="summary-price"></div>
             </div>
 
-            <!-- Section Paiement Mobile Money -->
-            <div class="momo-box">
-                <h4><span class="step-badge">1</span> Paiement Mobile Money (MTN)</h4>
-                <p>Effectuez le dépôt du montant exact sur le numéro marchand ci-dessous :</p>
-                <div class="number-copy">
-                    <span id="merchantDisplayNumber">+242 06 945 37 74</span>
-                    <button type="button" class="btn-small" id="copyNumberBtn">Copier</button>
+            <!-- Paiement en ligne SasPay -->
+            <div class="saspay-box" id="saspayBox">
+                <h4><span class="step-badge">1</span> Paiement en ligne (MTN MoMo)</h4>
+                <p>Vous recevez une demande sur votre téléphone : confirmez avec votre code PIN. La commande est traitée automatiquement dès la confirmation.</p>
+                <div class="qty-row">
+                    <label for="orderQty">Quantité</label>
+                    <input type="number" id="orderQty" min="1" max="20" value="1" inputmode="numeric">
                 </div>
-                <a href="tel:*105%23" class="btn-ussd">📲 Ouvrir le menu MTN MoMo (*105#)</a>
+                <div class="total-line"><span>Total à payer</span><strong id="saspayTotal"></strong></div>
             </div>
 
             <!-- Formulaire client -->
@@ -101,16 +101,23 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="clientPhone">Numéro Mobile Money (celui qui a payé)</label>
+                    <label for="clientPhone">Numéro MTN MoMo à débiter</label>
                     <input type="tel" id="clientPhone" placeholder="Ex: 06 XXX XX XX" required>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label for="clientEmail">Adresse e-mail</label>
+                    <input type="email" id="clientEmail" placeholder="Ex: client@exemple.com" autocomplete="email" required>
                 </div>
 
                 <!-- Champs générés automatiquement selon la catégorie du produit -->
                 <div id="dynamicCategoryFields" class="dynamic-fields"></div>
 
                 <button type="submit" class="btn-whatsapp">
-                    ✅ Valider &amp; envoyer sur WhatsApp
+                    💳 Payer
                 </button>
+
+                <div class="pay-status" id="payStatus" aria-live="polite" hidden></div>
             </form>
         </div>
     </div>
@@ -131,6 +138,7 @@
     <!-- Chargement des scripts dans l'ordre de dépendance -->
     <script src="js/config.js"></script>
     <script src="js/catalog.js"></script>
+    <script src="js/saspay.js"></script>
     <script src="js/checkout.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {

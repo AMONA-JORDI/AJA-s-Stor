@@ -879,3 +879,101 @@ h1.section-title {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ==========================================================
+   Paiement en ligne (SasPay)
+   ========================================================== */
+.saspay-box {
+    background: linear-gradient(160deg, #f0fdf4, #ecfdf5);
+    border: 1px solid #86efac;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.saspay-box h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.saspay-box p { font-size: 0.86rem; color: #4b5563; }
+
+.qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.qty-row label { font-size: 0.83rem; font-weight: 600; color: var(--secondary); }
+
+.qty-row input {
+    width: 90px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.qty-row input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(245, 184, 0, 0.22);
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #86efac;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.total-line strong { color: var(--success); font-size: 1.1rem; font-weight: 800; }
+
+.pay-status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+}
+
+.pay-status[hidden] { display: none; }
+.pay-status.pending { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+.pay-status.success { background: #ecfdf5; border-color: #86efac; color: #065f46; font-weight: 600; }
+.pay-status.warn    { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+.pay-status.error   { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+.pay-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+.btn-whatsapp:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
