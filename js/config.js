@@ -21,8 +21,8 @@ const CONFIG = {
     },
     vendeurWhatsapp: "242069453774",
     reseaux: {
-        tiktok: "https://www.tiktok.com/@ton_compte_tiktok",
-        chaineWhatsapp: "https://whatsapp.com/channel/ton_lien_de_chaine",
+        tiktok: "https://www.tiktok.com/@ajastore65?_r=1&_t=ZS-9BwdALTGbC8",
+        chaineWhatsapp: "https://whatsapp.com/channel/0029VbEOmE2I1rcoEi9UPI0u",
         whatsappCollab: "https://wa.me/242069453774?text=" + encodeURIComponent("Bonjour AJA's Store, je vous contacte pour une collaboration.")
     }
 };

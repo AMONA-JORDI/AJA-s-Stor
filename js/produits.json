@@ -9,15 +9,6 @@
     "image": "image/uc-icone.png"
   },
   {
-    "id": 3,
-    "categorie": "Gaming",
-    "sousCategorie": "Call of Duty Mobile",
-    "nom": "80 CP Call of Duty Mobile",
-    "description": "Recharge rapide en 5 minutes",
-    "prix": 1500,
-    "image": "image/cp-codm.jpg"
-  },
-  {
     "id": 2,
     "categorie": "Gaming",
     "sousCategorie": "PUBG Mobile",
