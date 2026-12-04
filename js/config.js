@@ -23,7 +23,7 @@ const CONFIG = {
     reseaux: {
         tiktok: "https://www.tiktok.com/@ajastore65?_r=1&_t=ZS-9BwdALTGbC8",
         chaineWhatsapp: "https://whatsapp.com/channel/0029VbEOmE2I1rcoEi9UPI0u",
-        whatsappCollab: "https://wa.me/242069453774?text=" + encodeURIComponent("Bonjour AJA's Store")
+        whatsappCollab: "https://wa.me/242069453774?text="
     }
 };
 const CATEGORIES = [
