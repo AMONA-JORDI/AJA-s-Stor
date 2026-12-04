@@ -282,6 +282,17 @@ function initCatalogEvents() {
 
 document.addEventListener("DOMContentLoaded", () => {
     initCatalogEvents();
-    renderCategoriesHome();
     showCategoriesView();
+
+    const grid = document.getElementById("categoriesGrid");
+    if (grid) grid.innerHTML = `<p class="empty-category">Chargement du catalogue...</p>`;
+
+    const ready = (typeof PRODUITS_PRET !== "undefined") ? PRODUITS_PRET : Promise.resolve();
+    ready.then(() => {
+        if (!Array.isArray(PRODUITS) || PRODUITS.length === 0) {
+            if (grid) grid.innerHTML = `<p class="empty-category">Catalogue momentanément indisponible. Réessayez dans un instant.</p>`;
+            return;
+        }
+        renderCategoriesHome();
+    });
 });

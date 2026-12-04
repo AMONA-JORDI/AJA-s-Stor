@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Vérification des images (temporaire)</title>
+    <style>
+        body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 20px; background: #f8fafc; color: #0f172a; }
+        h1 { font-size: 1.3rem; }
+        .note { background: #fff6d6; border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; }
+        .sum { margin: 16px 0; font-weight: 700; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e9f2; font-size: 0.88rem; word-break: break-all; }
+        .ok { color: #059669; font-weight: 700; }
+        .ko { color: #dc2626; font-weight: 700; }
+        .thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; background: #e5e9f2; }
+        td.src { font-size: 0.8rem; color: #64748b; }
+    </style>
+</head>
+<body>
+    <h1>Vérification des images du site</h1>
+    <p class="note">Page temporaire : <strong>supprimez ce fichier</strong> du dépôt quand tout est vert.
+        Une ligne rouge veut dire que l'image n'existe pas à cet emplacement. La cause la plus fréquente est une différence
+        de majuscules/minuscules (par exemple <code>Roblox.png</code> dans le code et <code>roblox.png</code> dans le dossier) :
+        sur un hébergeur en ligne, ces deux noms sont différents.</p>
+    <div class="sum" id="sum">Vérification en cours...</div>
+    <table>
+        <thead><tr><th></th><th>Statut</th><th>Chemin dans le code</th><th>Utilisée par</th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+
+    <script src="js/config.js"></script>
+    <script>
+        (async function () {
+            const used = new Map(); // chemin -> liste des usages
+            const add = (path, who) => {
+                if (!path) return;
+                if (!used.has(path)) used.set(path, []);
+                used.get(path).push(who);
+            };
+
+            add("image/aja.JPG", "logo et icône du site");
+            (CATEGORIES || []).forEach(c => add(c.image, "catégorie : " + c.nom));
+            Object.entries(SOUS_CATEGORIES_CONFIG || {}).forEach(([k, v]) => add(v.image, "sous-catégorie : " + k));
+
+            await PRODUITS_PRET;
+            (PRODUITS || []).forEach(p => add(p.image, "produit " + p.id + " : " + p.nom));
+
+            const test = (path) => new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = path + "?verif=" + Date.now();
+            });
+
+            const rows = document.getElementById("rows");
+            let bad = 0;
+            const paths = Array.from(used.keys());
+            for (const path of paths) {
+                const ok = await test(path);
+                if (!ok) bad++;
+                const tr = document.createElement("tr");
+
+                const t0 = document.createElement("td");
+                if (ok) { const im = document.createElement("img"); im.className = "thumb"; im.src = path; t0.appendChild(im); }
+                const t1 = document.createElement("td");
+                t1.className = ok ? "ok" : "ko";
+                t1.textContent = ok ? "OK" : "INTROUVABLE";
+                const t2 = document.createElement("td");
+                t2.textContent = path;
+                const t3 = document.createElement("td");
+                t3.className = "src";
+                t3.textContent = Array.from(new Set(used.get(path))).slice(0, 4).join(" | ") + (used.get(path).length > 4 ? " ..." : "");
+
+                tr.append(t0, t1, t2, t3);
+                if (!ok) rows.prepend(tr); else rows.appendChild(tr);
+            }
+
+            const sum = document.getElementById("sum");
+            sum.textContent = bad === 0
+                ? "✅ Toutes les images (" + paths.length + ") sont trouvées."
+                : "❌ " + bad + " image(s) introuvable(s) sur " + paths.length + " (affichées en premier).";
+            sum.className = "sum " + (bad === 0 ? "ok" : "ko");
+        })();
+    </script>
+</body>
+</html>

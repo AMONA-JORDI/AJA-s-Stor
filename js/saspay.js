@@ -13,6 +13,7 @@
     let done = false;
     let lastSig = null;         // empreinte de la dernière commande envoyée
     let idemKey = null;         // une clé par intention de paiement
+    let currentPaymentId = "";  // référence affichée au client
 
     const $ = (id) => document.getElementById(id);
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,18 +32,77 @@
         return Math.min(20, Math.max(1, Number.isFinite(q) ? q : 1));
     }
 
+    // ---------- Prix, frais estimés et total ----------
+    function computeAmounts() {
+        if (!product) return { price: 0, fees: 0, total: 0, feesOnCustomer: false };
+        const price = Number(product.prix) * getQty();
+        const f = cfg().frais || {};
+        const feesOnCustomer = f.mode === "ADD_ON";
+        const fees = feesOnCustomer
+            ? Math.max(Number(f.minimum) || 0, Math.ceil(price * (Number(f.pourcent) || 0) / 100))
+            : 0;
+        return { price, fees, total: price + fees, feesOnCustomer };
+    }
+
     function totalText() {
-        if (!product) return "";
-        return formatPrice(Number(product.prix) * getQty());
+        const a = computeAmounts();
+        return (a.feesOnCustomer ? "≈ " : "") + formatPrice(a.total);
     }
 
     function updateTotal() {
-        const el = $("saspayTotal");
-        if (el) el.textContent = totalText();
+        const a = computeAmounts();
+        const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+        set("saspayPrice", formatPrice(a.price));
+        set("saspayFees", "≈ " + formatPrice(a.fees));
+        set("saspayTotal", totalText());
+        const feesRow = $("feesRow");
+        if (feesRow) feesRow.style.display = a.feesOnCustomer ? "" : "none";
+        const feesNote = $("feesNote");
+        if (feesNote) feesNote.style.display = a.feesOnCustomer ? "" : "none";
+        const pct = (cfg().frais || {}).pourcent;
+        const lbl = $("feesLabel");
+        if (lbl && pct) lbl.textContent = `Frais de paiement Mobile Money (≈ ${String(pct).replace(".", ",")} %)`;
     }
 
     // ---------- Affichage du statut (textContent uniquement : aucune injection HTML) ----------
-    function setStatus(kind, text, linkUrl) {
+    function whatsappHref(ref) {
+        const num = (typeof CONFIG !== "undefined" && CONFIG.vendeurWhatsapp) ? CONFIG.vendeurWhatsapp : "";
+        if (!num) return "";
+        const msg = ref
+            ? `Bonjour AJA's Store, je vous contacte au sujet de ma commande. Référence : ${ref}`
+            : "Bonjour AJA's Store, j'ai une question sur ma commande.";
+        return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function addReference(box, ref) {
+        if (!ref) return;
+        const p = document.createElement("p");
+        p.className = "pay-ref";
+        p.appendChild(document.createTextNode("Référence de votre commande : "));
+        const code = document.createElement("code");
+        code.textContent = ref;
+        p.appendChild(code);
+        box.appendChild(p);
+
+        const hint = document.createElement("p");
+        hint.className = "pay-ref-hint";
+        hint.textContent = "Gardez cette référence : elle permet de retrouver votre commande si vous nous contactez.";
+        box.appendChild(hint);
+    }
+
+    function addLink(box, href, label, className) {
+        if (!href) return;
+        const a = document.createElement("a");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = className || "pay-link";
+        a.textContent = label;
+        box.appendChild(a);
+    }
+
+    function setStatus(kind, text, opts) {
+        const o = opts || {};
         const box = $("payStatus");
         if (!box) return;
         box.className = "pay-status " + kind;
@@ -51,15 +111,9 @@
         const p = document.createElement("p");
         p.textContent = text;
         box.appendChild(p);
-        if (linkUrl) {
-            const a = document.createElement("a");
-            a.href = linkUrl;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.className = "pay-link";
-            a.textContent = "Ouvrir la page de paiement";
-            box.appendChild(a);
-        }
+        if (o.ref) addReference(box, o.ref);
+        if (o.link) addLink(box, o.link, "Ouvrir la page de paiement", "pay-link");
+        if (o.whatsapp) addLink(box, whatsappHref(o.ref), "💬 Contacter AJA's Store sur WhatsApp", "pay-link pay-link-wa");
     }
 
     function clearStatus() {
@@ -89,7 +143,15 @@
     }
 
     // ---------- Fins de parcours ----------
+    function closedNotice() {
+        const open = !window.Horaires || window.Horaires.estOuvert();
+        if (open) return "";
+        const h = (typeof CONFIG !== "undefined" && CONFIG.horaires) ? CONFIG.horaires.ouverture : 6;
+        return ` La boutique est actuellement fermée : votre commande sera livrée dès ${h}h (heure de Brazzaville).`;
+    }
+
     function onSuccess() {
+        const ref = currentPaymentId;
         busy = false;
         done = true;
         lastSig = null;
@@ -97,7 +159,11 @@
         const form = $("checkoutForm");
         if (form) form.reset();
         updateTotal();
-        setStatus("success", "✅ Paiement confirmé ! Votre commande est en cours de traitement, nous vous livrons très vite.");
+        setStatus(
+            "success",
+            "✅ Paiement confirmé ! Votre commande est en cours de traitement." + closedNotice(),
+            { ref, whatsapp: true }
+        );
         renderButton();
     }
 
@@ -111,7 +177,11 @@
 
     function onTimeout() {
         busy = false; // on garde la même clé : relancer ne crée pas de doublon
-        setStatus("warn", "Nous n'avons pas encore reçu la confirmation. Si vous avez validé sur votre téléphone, votre commande sera traitée automatiquement dès réception. Sinon, cliquez à nouveau sur « Payer ».");
+        setStatus(
+            "warn",
+            "Nous n'avons pas encore reçu la confirmation. Si vous avez validé sur votre téléphone, votre commande sera traitée automatiquement dès réception. Sinon, cliquez à nouveau sur « Payer ».",
+            { ref: currentPaymentId, whatsapp: true }
+        );
         renderButton();
     }
 
@@ -167,6 +237,7 @@
         payload.idempotencyKey = idemKey;
 
         busy = true;
+        currentPaymentId = "";
         renderButton();
         setStatus("pending", "Envoi de la demande de paiement...");
         const token = ++pollToken;
@@ -186,12 +257,14 @@
                 throw new Error(result.error || "Erreur serveur");
             }
 
+            currentPaymentId = result.paymentId || "";
+
             if (result.checkoutUrl) {
                 // checkout_url non vide : sans cette page, aucun paiement n'a lieu.
                 setStatus(
                     "pending",
                     "Finalisez le paiement sur la page sécurisée de paiement. Cette fenêtre se mettra à jour dès la confirmation.",
-                    result.checkoutUrl
+                    { link: result.checkoutUrl, ref: currentPaymentId }
                 );
                 const win = window.open(result.checkoutUrl, "_blank", "noopener,noreferrer");
                 if (!win) {
@@ -200,7 +273,11 @@
                     return;
                 }
             } else {
-                setStatus("pending", "Demande envoyée. Confirmez le paiement sur votre téléphone MTN MoMo avec votre code PIN.");
+                setStatus(
+                    "pending",
+                    "Demande envoyée. Confirmez le paiement sur votre téléphone MTN MoMo avec votre code PIN.",
+                    { ref: currentPaymentId }
+                );
             }
             await poll(result.paymentId, token);
         } catch (err) {
@@ -220,12 +297,16 @@
         pollToken++;
         busy = false;
         done = false;
+        currentPaymentId = "";
 
         const qty = $("orderQty");
         if (qty) qty.value = 1;
+        const terms = $("acceptTerms");
+        if (terms) terms.checked = false;
 
         clearStatus();
         updateTotal();
+        if (window.Horaires) window.Horaires.refresh();
         if (!cfg().actif) setStatus("error", "Le paiement en ligne est momentanément indisponible. Réessayez plus tard.");
         renderButton();
     }
